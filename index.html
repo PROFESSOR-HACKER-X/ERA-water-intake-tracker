@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Water Intake Tracker — ERA | CODE X</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap">
+<header><span class="tag">ERA | CODE X · EVERYDAY TOOL</span><h1>Water Intake Tracker</h1><p class="sub">Tap to log each glass. Watch the ring fill toward your daily goal and check your last seven days at a glance.</p></header>
+<section class="card">
+<div class="ring-wrap">
+<svg id="ring" viewBox="0 0 200 200" width="210" height="210" role="img" aria-label="Daily water progress ring">
+<circle cx="100" cy="100" r="84" fill="none" stroke="#232a35" stroke-width="16"/>
+<circle id="ringFill" cx="100" cy="100" r="84" fill="none" stroke="url(#silverGrad)" stroke-width="16"
+ stroke-linecap="round" stroke-dasharray="527.8" stroke-dashoffset="527.8" transform="rotate(-90 100 100)"/>
+<defs><linearGradient id="silverGrad" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#8fa2b8"/><stop offset="1" stop-color="#ffffff"/></linearGradient></defs></svg>
+<div class="ring-centre"><b id="todayMl">0 ml</b><span id="pct">0% of goal</span><span id="remaining" class="small"></span></div></div>
+<div class="bar-track" style="margin:6px 0 4px"><div class="bar-fill" id="bar"></div></div>
+<p class="msg" id="msg"></p>
+<div class="row" style="justify-content:center">
+<button data-add="100">+100 ml</button><button data-add="250">+250 ml</button><button data-add="500">+500 ml</button></div>
+<div class="grid g2" style="margin-top:14px">
+<div><label for="custom">Custom amount (ml)</label><div class="row"><input id="custom" type="number" min="1" max="3000" placeholder="e.g. 330" class="grow"><button id="customBtn" class="ghost">Add</button></div></div>
+<div><label for="goal">Daily goal (ml)</label><div class="row"><input id="goal" type="number" min="500" max="8000" step="50" class="grow"><button id="goalBtn" class="ghost">Set Goal</button></div></div>
+<div><label for="weight">Your weight (kg) for a smart goal</label><div class="row"><input id="weight" type="number" min="20" max="300" placeholder="e.g. 70" class="grow"><button id="suggestBtn" class="ghost">Suggest</button></div></div>
+<div style="align-self:end" class="row"><button id="undoBtn" class="ghost">Undo Last</button><button id="resetBtn" class="ghost">Reset Today</button></div>
+</div></section>
+<section class="card"><h2 style="margin:0 0 4px;color:#fff;font-size:19px">Last 7 Days</h2>
+<p class="small">Each bar shows that day's total against your current goal.</p>
+<div id="history" class="history"></div></section>
+<footer class="brand"><div>DEVELOPER : PROFESSOR | PARI</div><div>TEAM : ERA | FAMILY</div><a class="wa" href="https://whatsapp.com/channel/0029VbBGjOwHLHQS9vUIIl27" target="_blank" rel="noopener">&#9733; Join WhatsApp Channel</a></footer>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
